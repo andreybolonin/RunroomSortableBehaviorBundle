@@ -75,7 +75,6 @@ final class Kernel extends BaseKernel
         $loader->load($this->getProjectDir() . '/services.php');
 
         $container->loadFromExtension('framework', [
-            'annotations' => false,
             'test' => true,
             'router' => ['utf8' => true],
             'secret' => 'secret',
@@ -108,7 +107,6 @@ final class Kernel extends BaseKernel
         ]);
 
         $container->loadFromExtension('twig', [
-            'exception_controller' => null,
             'strict_variables' => '%kernel.debug%',
         ]);
     }

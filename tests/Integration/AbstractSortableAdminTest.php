@@ -14,26 +14,21 @@ declare(strict_types=1);
 namespace Runroom\SortableBehaviorBundle\Tests\Integration;
 
 use Runroom\SortableBehaviorBundle\Tests\App\Admin\SortableEntityAdmin;
-use Runroom\SortableBehaviorBundle\Tests\App\Entity\SortableEntity;
-use Runroom\Testing\TestCase\SonataAdminTestCase;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
-/**
- * @extends SonataAdminTestCase<SortableEntity>
- */
-final class AbstractSortableAdminTest extends SonataAdminTestCase
+final class AbstractSortableAdminTest extends KernelTestCase
 {
     public function testItDoesDefineMoveRoute(): void
     {
-        $this->assertAdminRoutesDoesContainRoute('move');
+        $admin = static::getContainer()->get(SortableEntityAdmin::class);
+
+        self::assertTrue($admin->hasRoute('move'));
     }
 
     public function testItDoesDefineDefaultFilterParameters(): void
     {
-        $this->assertAdminFilterParametersContainsFilter('_sort_by', 'position');
-    }
+        $admin = static::getContainer()->get(SortableEntityAdmin::class);
 
-    protected function getAdminClass(): string
-    {
-        return SortableEntityAdmin::class;
+        self::assertSame('position', $admin->getFilterParameters()['_sort_by']);
     }
 }
